@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURĒUM — Магазин эксклюзивной обуви</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✦</div>
+        AUR<span>Ē</span>UM
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О магазине</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="fav-counter" id="favCounter" title="Избранное">
+          ♥ <span id="favCount">0</span>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-label">Новая коллекция 2025</div>
+    <h1>Обувь, которая<br><em>говорит</em> за вас</h1>
+    <p>Эксклюзивные модели для тех, кто ценит стиль и качество. Каждая пара — произведение искусства.</p>
+    <div class="hero-actions">
+      <a href="catalog.html" class="btn btn-primary btn-lg">Смотреть каталог</a>
+      <a href="about.html" class="btn btn-outline btn-lg">О нас</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-banner">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-value">500+</div>
+        <div class="stat-label">Моделей в каталоге</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">12K</div>
+        <div class="stat-label">Довольных клиентов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Лет на рынке</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Поддержка</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Популярные <em>модели</em></h2>
+        <p class="section-subtitle">Хиты этого сезона</p>
+      </div>
+      <a href="catalog.html" class="btn btn-outline">Все товары →</a>
+    </div>
+    <!-- Карточки вставляются через JS -->
+    <div class="products-grid" id="featuredGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        AUR<span>Ē</span>UM
+      </div>
+      <nav class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+      </nav>
+      <p class="footer-copy">© 2025 AURĒUM. Демо-каталог.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Рендер первых 4 карточек на главной
+    renderCards(document.getElementById('featuredGrid'), products, 4);
+
+    // Счётчик избранного в шапке
+    function updateFavCounter() {
+      document.getElementById('favCount').textContent = getFavorites().length;
+    }
+    updateFavCounter();
+
+    // Обновлять при клике на сердечко
+    document.getElementById('featuredGrid').addEventListener('click', () => {
+      setTimeout(updateFavCounter, 50);
+    });
+
+    // Toast
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+
+    // Помечаем активный пункт меню
+    document.querySelectorAll('.nav a').forEach(link => {
+      if (link.getAttribute('href') === 'index.html' || link.getAttribute('href') === './') {
+        link.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
